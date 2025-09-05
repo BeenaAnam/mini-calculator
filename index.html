@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Mini Calculator</title>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Mini Calculator</h1>
+
+      <input
+        type="number"
+        id="num1"
+        step="any"
+        placeholder="First number"
+        required
+      />
+      <input
+        type="number"
+        id="num2"
+        step="any"
+        placeholder="Second number"
+        required
+      />
+
+      <select id="operator">
+        <option value="+">+</option>
+        <option value="-">-</option>
+        <option value="*">*</option>
+        <option value="/">/</option>
+        <option value="%">%</option>
+      </select>
+
+      <button onclick="calculate()">Calculate</button>
+      <input
+        type="text"
+        id="result"
+        readonly
+        placeholder="Result will appear here"
+      />
+    </div>
+    <script src="./app.js"></script>
+    <!-- <script>
+    function calculate() {
+      const num1Str = document.getElementById("num1").value.trim();
+      const num2Str = document.getElementById("num2").value.trim();
+      const op = document.getElementById("operator").value;
+
+      // Empty check (fixes the alert not showing before)
+      if (num1Str === "" || num2Str === "") {
+        alert("Please enter both numbers.");
+        return;
+      }
+
+      // Convert & validate
+      const a = Number(num1Str);
+      const b = Number(num2Str);
+      if (!Number.isFinite(a) || !Number.isFinite(b)) {
+        alert("Please type valid numbers.");
+        return;
+      }
+
+      // Block divide/mod by zero
+      if ((op === "/" || op === "%") && b === 0) {
+        alert("Cannot divide by 0.");
+        return;
+      }
+
+      let total;
+      switch (op) {
+        case "+": total = a + b; break;
+        case "-": total = a - b; break;
+        case "*": total = a * b; break;
+        case "/": total = a / b; break;
+        case "%": total = a % b; break;
+        default: alert("Unknown operator"); return;
+      }
+
+      document.getElementById("result").value = total;
+    }
+  </script> -->
+  </body>
+</html>
